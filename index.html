@@ -11,589 +11,1149 @@
     <meta property="og:title" content="4liceD's Links" />
     <meta property="og:description" content="Neurofunk Enjoyer & VR Creator" />
     <meta property="og:image" content="https://4liced.github.io/linktree/embed.png" />
-    <meta name="theme-color" content="#00ffff" id="theme-color-meta" />
+    <meta name="theme-color" content="#080a0d" id="theme-color-meta" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
 
     <style>
-        :root{
-            --c-cyan: 0, 255, 255;
-            --c-mag: 230, 0, 255;
-            --c-fg: rgb(var(--c-cyan));
-            --c-muted: rgba(230, 245, 255, 0.72);
-            --radius: 16px;
-            --panel: rgba(5, 8, 12, 0.75);
-            --panel-strong: rgba(8, 12, 20, 0.86);
-            --neon-glow: 0 0 20px rgba(var(--c-cyan), 0.25), inset 0 0 30px rgba(var(--c-cyan), 0.05);
-            --space-2: 12px;
-            --space-4: 24px;
-            --dur-fast: 0.2s;
-            --dur-base: 0.35s;
-            --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        :root {
+            --bg-base: #07090c;
+            --surface: rgba(12, 15, 20, 0.72);
+            --surface-hover: rgba(20, 25, 34, 0.88);
+            --surface-elevated: rgba(16, 20, 28, 0.85);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.22);
+
+            --text-primary: #f1f4f8;
+            --text-secondary: #8d97a6;
+            --text-dim: #555e6d;
+
+            --accent: #4af2ff;
+            --accent-rgb: 74, 242, 255;
+            --danger: #ff3b4e;
+            --danger-rgb: 255, 59, 78;
+
+            --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html,body{ height:100%; margin:0; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        body{
-            font-family:'Share Tech Mono', monospace;
-            color:var(--c-fg);
-            background: #000;
-            display:grid; place-items:center;
-            overflow-x:hidden;
-            text-shadow: 0 0 4px rgba(var(--c-cyan), 0.5);
+        html {
+            background: var(--bg-base);
+            color: var(--text-primary);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            background: var(--bg-base);
+            color: var(--text-primary);
             line-height: 1.45;
-            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        body::before{
-            content: "";
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.45); }
+
+        /* --- Background Photography + Atmospheric Grading --- */
+        .bg-stack {
             position: fixed;
             inset: 0;
+            z-index: -3;
+            overflow: hidden;
+            background: var(--bg-base);
+        }
+
+        .bg-slide {
+            position: absolute;
+            inset: -2%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1.4s ease, transform 8s ease-out;
+            filter: brightness(0.42) contrast(1.12) saturate(0.85);
+            transform: scale(1.06);
+        }
+
+        .bg-slide.top {
+            opacity: 1;
+            transform: scale(1.0);
+        }
+
+        .bg-slide.bottom {
+            opacity: 0;
+            transform: scale(1.06);
+        }
+
+        /* Vignette & subtle editorial dot-grid */
+        .bg-grade {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
             pointer-events: none;
-            z-index: -1;
             background:
-                radial-gradient(60% 50% at 50% 30%, rgba(0, 30, 45, 0.28), transparent 70%),
-                radial-gradient(90% 70% at 50% 100%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.88));
+                radial-gradient(ellipse 80% 55% at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 65%),
+                radial-gradient(circle at 50% 45%, transparent 20%, rgba(7, 9, 12, 0.82) 100%),
+                linear-gradient(180deg, rgba(7, 9, 12, 0.55) 0%, rgba(7, 9, 12, 0.88) 100%);
         }
 
-        /* --- FX Layers --- */
-        .bg-stack{ position:fixed; inset:0; z-index:-1; }
-        .bg-slide{
-            position:absolute; inset:0; background-size:cover; background-position:center;
-            transition:opacity 1s ease;
-            filter: brightness(0.9) contrast(1.1) blur(1px);
-            transform: scale(1.05);
-        }
-        .bg-slide.top{ opacity:1; } .bg-slide.bottom{ opacity:0; }
-        canvas#fx{ position:absolute; inset:0; opacity: 0.5; mix-blend-mode: screen; }
-
-        /* Scanlines */
-        body::after{
-            content:""; position:fixed; inset:0; pointer-events:none; z-index:2;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 3px, 3px 100%;
-            mix-blend-mode: overlay;
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 10%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 10%, transparent 100%);
         }
 
-        /* --- Custom Scrollbar --- */
-        * { scrollbar-width: thin; scrollbar-color: rgba(0, 255, 255, 0.3) rgba(0,0,0,0.2); }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); margin: 10px 0; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb { background: rgba(0, 255, 255, 0.3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 255, 0.6); }
+        /* Tactile film grain */
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
 
-        /* --- Main Container --- */
-        .container{
-            width: min(600px, 92vw);
-            max-height: 90vh;
-            overflow-y: auto; overflow-x: hidden;
-            background: linear-gradient(180deg, rgba(5, 8, 12, 0.82), var(--panel-strong));
+        /* --- Top HUD Bar --- */
+        .hud-bar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        .hud-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            background: rgba(10, 13, 18, 0.72);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-radius: var(--radius);
-            padding: 35px var(--space-4);
-            border: 1px solid rgba(var(--c-cyan), 0.3);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.6), var(--neon-glow);
-            display: flex; flex-direction: column; align-items: center;
-            opacity: 0; transform: scale(0.95);
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: inherit;
+            letter-spacing: inherit;
+            text-transform: uppercase;
+            transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
         }
-        .container.active { opacity: 1; transform: scale(1); }
 
-        /* --- Logo Area --- */
-        .logo {
-            width: 160px; height: 140px; margin: 0 auto 5px;
+        button.hud-pill {
+            cursor: pointer;
+        }
+
+        button.hud-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+            background: rgba(20, 25, 34, 0.9);
+        }
+
+        button.hud-pill:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .hud-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* Mini Audio Equalizer Bars */
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+
+        .eq-bars i {
+            display: block;
+            width: 2px;
+            height: 3px;
+            background: currentColor;
+            transition: height 0.2s ease;
+        }
+
+        .audio-on {
+            color: var(--accent) !important;
+            border-color: rgba(var(--accent-rgb), 0.4) !important;
+        }
+
+        .audio-on .eq-bars i:nth-child(1) { animation: eq 0.7s ease-in-out infinite alternate; }
+        .audio-on .eq-bars i:nth-child(2) { animation: eq 0.5s ease-in-out 0.15s infinite alternate; }
+        .audio-on .eq-bars i:nth-child(3) { animation: eq 0.85s ease-in-out 0.3s infinite alternate; }
+
+        @keyframes eq {
+            from { height: 3px; }
+            to { height: 11px; }
+        }
+
+        /* --- Main Layout Shell --- */
+        .shell {
+            max-width: 720px;
+            margin: 12px auto 64px;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* --- Hero Profile Header --- */
+        .hero {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 36px 24px 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            overflow: hidden;
+        }
+
+        /* Subtle corner reticles */
+        .hero::before, .hero::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: rgba(var(--accent-rgb), 0.55);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .hero::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+        .hero::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+        .brand-mark {
+            width: 112px;
+            height: 100px;
             background: center/contain no-repeat url('linktree/logo.webp');
-            filter: drop-shadow(0 0 15px rgba(var(--c-cyan), 0.7));
-            transition: transform 0.3s ease;
-            /* CRITICAL FIX: Stops logo from collapsing on mobile */
-            flex-shrink: 0;
+            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65));
+            transition: transform 0.35s var(--ease);
+            margin-bottom: 10px;
         }
-        .logo:hover { transform: scale(1.05); }
 
-        .logo2 {
-            width: 180px; height: 40px; margin: 0 auto 20px;
+        .brand-mark:hover {
+            transform: scale(1.04) translateY(-2px);
+        }
+
+        .brand-wordmark {
+            width: 175px;
+            height: 36px;
             background: center/contain no-repeat url('linktree/4LICED_White.webp');
-            filter: drop-shadow(0 0 8px rgba(var(--c-cyan), 0.5));
-            /* CRITICAL FIX: Stops text logo from collapsing on mobile */
-            flex-shrink: 0;
+            margin-bottom: 14px;
+            opacity: 0.96;
         }
 
-        /* The Typing Text */
-        #description {
-            min-height: 1.5em; font-size: 1.1rem; opacity: 0.9;
-            margin-bottom: var(--space-2); letter-spacing: 1px;
-            color: #fff; text-shadow: 0 0 8px rgba(var(--c-cyan), 0.8);
+        .role-line {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.06);
+            border: 1px solid rgba(var(--accent-rgb), 0.18);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            min-height: 32px;
+        }
+
+        .role-prefix {
+            color: var(--text-dim);
+            user-select: none;
+        }
+
+        /* --- Section Groups --- */
+        .sector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sector-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            padding: 0 2px;
+        }
+
+        .sector-head span {
+            color: var(--text-secondary);
+        }
+
+        .sector-head::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 560px) {
+            .grid { grid-template-columns: 1fr; }
+            .hud-hide-sm { display: none; }
+        }
+
+        /* --- Link Cards --- */
+        .card {
+            --mx: 50%;
+            --my: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 18px;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+            transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background 0.22s var(--ease);
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.22s var(--ease), background 0.22s var(--ease);
+        }
+
+        /* Subtle pointer-tracking sheen */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(240px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.13), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            background: var(--surface-hover);
+            border-color: rgba(var(--accent-rgb), 0.42);
+            transform: translateY(-2px);
+        }
+
+        .card:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        .card:focus-visible {
+            outline: 1px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: grid;
+            place-items: center;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
             flex-shrink: 0;
+            transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+        }
+
+        .card:hover .card-icon {
+            color: var(--accent);
+            border-color: rgba(var(--accent-rgb), 0.35);
+            background: rgba(var(--accent-rgb), 0.08);
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 0.96rem;
             font-weight: 600;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* --- Links Grid --- */
-        .links-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%;
-            margin-top: var(--space-2);
+        .card-sub {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        @media (max-width: 550px){ .links-grid{ grid-template-columns: 1fr; } }
 
-        .link {
-            position: relative; display: flex; align-items: center; gap: 14px;
-            padding: 16px 20px; text-decoration: none; color: #fff;
-            background: rgba(var(--c-mag), 0.08);
-            border: 1px solid rgba(var(--c-mag), 0.3);
-            border-radius: 12px;
-            transition: transform var(--dur-fast) var(--ease-standard), background var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-            overflow: hidden; opacity: 0; transform: translateY(20px);
-            /* Ensure links don't get crushed either */
+        .card-arrow {
+            font-size: 1rem;
+            color: var(--text-dim);
             flex-shrink: 0;
-        }
-        /* Hover Sweep Effect */
-        .link::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-            transition: 0.5s;
-        }
-        .link:hover::before { left: 100%; }
-        .link:hover {
-            background: rgba(var(--c-mag), 0.25); border-color: rgba(var(--c-mag), 0.8);
-            transform: translateY(-2px); box-shadow: 0 0 15px rgba(var(--c-mag), 0.4);
-        }
-        .link:focus-visible {
-            outline: 2px solid rgba(var(--c-cyan), 0.95);
-            outline-offset: 2px;
-            border-color: rgba(var(--c-cyan), 0.9);
-            box-shadow: 0 0 0 4px rgba(var(--c-cyan), 0.22), 0 0 18px rgba(var(--c-cyan), 0.4);
-        }
-        .link:active { transform: scale(0.98); }
-
-        .link i { font-size: 1.4rem; width: 24px; text-align: center; }
-        .link span { font-size: 1rem; font-weight: 600; letter-spacing: 0.5px; }
-
-        /* Featured Link */
-        .feat-link {
-            grid-column: 1 / -1; background: rgba(var(--c-cyan), 0.12);
-            border-color: rgba(var(--c-cyan), 0.5); justify-content: center; margin-bottom: 8px;
-            font-size: 1.05rem;
-            letter-spacing: 0.6px;
-        }
-        .feat-link:hover {
-            background: rgba(var(--c-cyan), 0.25); border-color: rgba(var(--c-cyan), 1);
-            box-shadow: 0 0 25px rgba(var(--c-cyan), 0.4);
+            transition: transform 0.22s var(--ease), color 0.22s var(--ease);
         }
 
-        .link.fade-in { animation: slideIn 0.5s forwards ease-out; }
-        @keyframes slideIn { to { opacity: 1; transform: translateY(0); } }
-
-        /* --- Toolbar --- */
-        .toolbar { position: fixed; top: 20px; right: 20px; display: flex; gap: 12px; z-index: 10; }
-        .tool-btn {
-            background: rgba(0,0,0,0.75); border: 1px solid rgba(var(--c-cyan), 0.4);
-            color: rgb(var(--c-cyan)); width: 44px; height: 44px; border-radius: 50%;
-            display: grid; place-items: center; font-size: 1.3rem; cursor: pointer;
-            transition: transform var(--dur-fast) var(--ease-standard), background var(--dur-fast) ease, box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
-            backdrop-filter: blur(4px);
-            box-shadow: 0 0 10px rgba(var(--c-cyan), 0.15);
+        .card:hover .card-arrow {
+            color: var(--accent);
+            transform: translate(2px, -2px);
         }
-        .tool-btn:hover { background: rgba(var(--c-cyan), 0.2); box-shadow: 0 0 20px rgba(var(--c-cyan), 0.5); transform: scale(1.1); }
-        .tool-btn:focus-visible {
-            outline: 2px solid rgba(var(--c-cyan), 0.95);
-            outline-offset: 2px;
-            box-shadow: 0 0 0 4px rgba(var(--c-cyan), 0.22), 0 0 20px rgba(var(--c-cyan), 0.55);
-        }
-        .tool-btn.active { color: #ff3333; border-color: #ff3333; box-shadow: 0 0 10px rgba(255, 51, 51, 0.3); }
 
+        /* Featured Card */
+        .card-featured {
+            grid-column: 1 / -1;
+            padding: 20px 22px;
+            background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), rgba(12, 15, 20, 0.85) 55%);
+            border-color: rgba(var(--accent-rgb), 0.32);
+        }
+
+        .card-featured .card-icon {
+            width: 42px;
+            height: 42px;
+            font-size: 1.3rem;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.1);
+            border-color: rgba(var(--accent-rgb), 0.3);
+        }
+
+        .card-featured .card-title {
+            font-size: 1.08rem;
+        }
+
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(var(--accent-rgb), 0.35);
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.08);
+            margin-right: 6px;
+        }
+
+        /* Classified / Danger Card */
+        .card-danger {
+            grid-column: 1 / -1;
+            border-style: dashed;
+            border-color: rgba(var(--danger-rgb), 0.32);
+            background: rgba(var(--danger-rgb), 0.04);
+        }
+
+        .card-danger::before {
+            background: radial-gradient(240px circle at var(--mx) var(--my), rgba(var(--danger-rgb), 0.14), transparent 70%);
+        }
+
+        .card-danger .card-icon {
+            color: var(--danger);
+            border-color: rgba(var(--danger-rgb), 0.3);
+            background: rgba(var(--danger-rgb), 0.08);
+        }
+
+        .card-danger:hover {
+            border-color: rgba(var(--danger-rgb), 0.75);
+            background: rgba(var(--danger-rgb), 0.09);
+        }
+
+        .card-danger:hover .card-icon,
+        .card-danger:hover .card-arrow {
+            color: var(--danger);
+            border-color: rgba(var(--danger-rgb), 0.6);
+        }
+
+        /* --- Footer --- */
         .footer {
-            position: fixed; bottom: 15px; width: 100%; text-align: center;
-            font-size: 0.85rem; opacity: 0.7; pointer-events: none; z-index: 5;
-            text-transform: uppercase; letter-spacing: 2px;
-        }
-        .footer a { pointer-events: auto; color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(var(--c-cyan),0.5); }
-
-        /* --- Intro Overlay --- */
-        #intro {
-            position: fixed; inset: 0; background: #000; z-index: 999;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.8s ease;
-        }
-        #startBtn {
-            background: transparent; color: rgb(var(--c-cyan));
-            border: 1px solid rgb(var(--c-cyan)); padding: 16px 45px;
-            font-family: inherit; font-size: 1.2rem; letter-spacing: 3px;
-            cursor: pointer; position: relative; overflow: hidden;
-            box-shadow: 0 0 15px rgba(var(--c-cyan), 0.3);
-            transition: letter-spacing var(--dur-base) ease, box-shadow var(--dur-base) ease, background var(--dur-fast) ease;
-            margin-top: 30px; text-transform: uppercase;
-        }
-        #startBtn:hover { background: rgba(var(--c-cyan), 0.15); letter-spacing: 5px; box-shadow: 0 0 40px rgba(var(--c-cyan), 0.6); }
-        #startBtn:focus-visible {
-            outline: 2px solid rgba(var(--c-cyan), 0.95);
-            outline-offset: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
         }
 
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Toast Notification --- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            padding: 10px 16px;
+            background: rgba(12, 16, 22, 0.94);
+            border: 1px solid rgba(var(--accent-rgb), 0.45);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            backdrop-filter: blur(12px);
+            transform: translateY(16px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Glitch Override (Easter Egg) --- */
         @keyframes glitch-skew {
-            0% { transform: skew(0deg); } 20% { transform: skew(-4deg); }
-            40% { transform: skew(4deg); } 60% { transform: skew(-2deg); } 80% { transform: skew(2deg); } 100% { transform: skew(0deg); }
-        }
-        .glitch-active { animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite; color: #ff0055 !important; border-color: #ff0055 !important; }
-
-        .intro-logo {
-            width:120px;
-            height:120px;
-            background:center/contain no-repeat url('linktree/logo.webp');
-            margin-bottom:25px;
-            filter:drop-shadow(0 0 30px cyan);
+            0% { transform: skew(0deg); filter: hue-rotate(0deg); }
+            25% { transform: skew(-3deg) translateX(2px); filter: hue-rotate(45deg); }
+            50% { transform: skew(3deg) translateX(-2px); filter: invert(0.08); }
+            75% { transform: skew(-1.5deg); }
+            100% { transform: skew(0deg); filter: hue-rotate(0deg); }
         }
 
-        .intro-status {
-            opacity:0.6;
-            letter-spacing:2px;
-            font-size:0.9rem;
-        }
-
-        .danger-link {
-            border-color: rgba(255, 0, 0, 0.3);
+        .glitch-active {
+            animation: glitch-skew 0.25s linear infinite;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .container, .link, .tool-btn, #startBtn, .bg-slide, .link::before, #intro {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-            .link.fade-in, .glitch-active {
-                animation: none !important;
-            }
+            .card { opacity: 1; transform: none; }
         }
-
     </style>
 </head>
 <body>
 
-<div class="bg-stack">
+<div class="bg-stack" aria-hidden="true">
     <div class="bg-slide top" id="bgA" style="background-image:url('background/1.webp')"></div>
     <div class="bg-slide bottom" id="bgB" style="background-image:url('background/2.webp')"></div>
-    <canvas id="fx"></canvas>
 </div>
+<div class="bg-grade" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-grain" aria-hidden="true"></div>
 
-<div class="toolbar">
-    <button class="tool-btn" id="soundToggle" title="Toggle Audio System"><i class="ri-volume-up-fill"></i></button>
-    <button class="tool-btn" id="shareAll" title="Share Uplink"><i class="ri-share-forward-fill"></i></button>
-</div>
-
-<div id="intro">
-    <div class="intro-logo"></div>
-    <div class="intro-status">SECURE CONNECTION ESTABLISHED</div>
-    <button id="startBtn" onclick="userStart()">Initialize</button>
-</div>
-
-<main class="container" id="panel">
-
-    <div class="logo"></div>
-    <div class="logo2"></div>
-    <div id="description">System Online</div>
-
-    <div class="links-grid" id="linkContainer">
-        <a href="https://hidden-reality.github.io/" class="link feat-link" target="_blank">
-            <i class="ri-global-line"></i> <span>Founder of Hidden Reality</span>
-        </a>
-        <a href="https://vrc.group/4CD.4060" class="link" target="_blank">
-            <i class="ri-gamepad-line"></i> <span>VRChat Group</span>
-        </a>
-        <a href="https://x.com/4liceD_" class="link" target="_blank">
-            <i class="ri-twitter-x-line"></i> <span>Twitter / X</span>
-        </a>
-        <a href="https://bsky.app/profile/4liced.com" class="link" target="_blank">
-            <i class="ri-cloud-line"></i> <span>Bluesky</span>
-        </a>
-        <a rel="me" href="https://mastodon.gamedev.place/@AliceD" class="link" target="_blank">
-            <i class="ri-mastodon-line"></i> <span>Mastodon</span>
-        </a>
-        <a href="https://www.twitch.tv/4liced" class="link" target="_blank">
-            <i class="ri-twitch-line"></i> <span>Twitch</span>
-        </a>
-        <a href="https://www.mixcloud.com/4liceD/" class="link" target="_blank">
-            <i class="ri-music-2-line"></i> <span>Mixcloud</span>
-        </a>
-        <a href="https://www.instagram.com/4liced/" class="link" target="_blank">
-            <i class="ri-instagram-line"></i> <span>Instagram</span>
-        </a>
-        <a href="https://www.youtube.com/@4liced_" class="link" target="_blank">
-            <i class="ri-youtube-line"></i> <span>YouTube</span>
-        </a>
-        <a href="https://www.tiktok.com/@4liced" class="link" target="_blank">
-            <i class="ri-tiktok-line"></i> <span>TikTok</span>
-        </a>
-        <a href="https://aliced.artstation.com" class="link" target="_blank">
-            <i class="ri-artboard-line"></i> <span>ArtStation</span>
-        </a>
-        <a href="https://aliced.booth.pm" class="link" target="_blank">
-            <i class="ri-shopping-bag-3-line"></i> <span>Booth</span>
-        </a>
-        <a href="rtspt://stream.vrcdn.live/live/4liced" class="link" id="vr-stream-link">
-            <i class="ri-broadcast-line"></i> <span>VRCDN Stream</span>
-        </a>
-        <a href="https://discord.gg/7peUVemWgS" class="link" target="_blank">
-            <i class="ri-discord-line"></i> <span>Discord</span>
-        </a>
-        <a href="#" id="secret-link" class="link danger-link">
-            <i class="ri-eye-off-line"></i> <span>Classified</span>
-        </a>
+<header class="hud-bar">
+    <div class="hud-pill">
+        <span class="status-dot"></span>
+        <span>4LICED // ONLINE</span>
     </div>
+
+    <div class="hud-controls">
+        <button class="hud-pill hud-hide-sm" id="bgCycle" title="Next Background">
+            <span id="bgIndex">BG 01/15</span>
+        </button>
+        <button class="hud-pill" id="soundToggle" title="Toggle Ambient Synth & SFX" aria-pressed="false">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="soundLabel">AUDIO OFF</span>
+        </button>
+        <button class="hud-pill" id="shareAll" title="Share Page">
+            <i class="ri-share-forward-line"></i>
+            <span class="hud-hide-sm">SHARE</span>
+        </button>
+    </div>
+</header>
+
+<main class="shell">
+
+    <section class="hero">
+        <div class="brand-mark" role="img" aria-label="4liceD Emblem"></div>
+        <div class="brand-wordmark" role="img" aria-label="4liceD"></div>
+        <div class="role-line">
+            <span class="role-prefix">&gt;_</span>
+            <span id="description">Neurofunk Enjoyer</span>
+        </div>
+    </section>
+
+    <!-- 00 // PRIMARY -->
+    <section class="sector">
+        <div class="sector-head">00 // <span>Featured</span></div>
+        <div class="grid">
+            <a href="https://hidden-reality.github.io/" class="card card-featured" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-global-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Founder of Hidden Reality</span>
+                        <span class="card-sub">hidden-reality.github.io</span>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;">
+                    <span class="badge hud-hide-sm">PRIMARY</span>
+                    <i class="ri-arrow-right-up-line card-arrow"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 01 // AUDIO & STREAMS -->
+    <section class="sector">
+        <div class="sector-head">01 // <span>Audio &amp; Streams</span></div>
+        <div class="grid">
+            <a href="https://www.twitch.tv/4liced" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-twitch-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Twitch</span>
+                        <span class="card-sub">twitch.tv/4liced</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://www.mixcloud.com/4liceD/" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-music-2-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Mixcloud</span>
+                        <span class="card-sub">DJ Sets &amp; Neurofunk</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://www.youtube.com/@4liced_" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-youtube-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">YouTube</span>
+                        <span class="card-sub">@4liced_</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="rtspt://stream.vrcdn.live/live/4liced" class="card" id="vr-stream-link">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-broadcast-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">VRCDN Stream</span>
+                        <span class="card-sub">Click to copy RTSP URL</span>
+                    </div>
+                </div>
+                <i class="ri-file-copy-line card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 02 // VR & 3D WORK -->
+    <section class="sector">
+        <div class="sector-head">02 // <span>VR &amp; 3D Creative</span></div>
+        <div class="grid">
+            <a href="https://vrc.group/4CD.4060" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-gamepad-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">VRChat Group</span>
+                        <span class="card-sub">4CD.4060</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://aliced.artstation.com" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-artboard-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">ArtStation</span>
+                        <span class="card-sub">3D Portfolio</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://aliced.booth.pm" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-shopping-bag-3-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Booth</span>
+                        <span class="card-sub">Assets &amp; Releases</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://discord.gg/7peUVemWgS" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-discord-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Discord</span>
+                        <span class="card-sub">Community Server</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 03 // SOCIALS -->
+    <section class="sector">
+        <div class="sector-head">03 // <span>Socials</span></div>
+        <div class="grid">
+            <a href="https://x.com/4liceD_" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-twitter-x-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Twitter / X</span>
+                        <span class="card-sub">@4liceD_</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://bsky.app/profile/4liced.com" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-cloud-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Bluesky</span>
+                        <span class="card-sub">@4liced.com</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a rel="me noopener" href="https://mastodon.gamedev.place/@AliceD" class="card" target="_blank">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-mastodon-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Mastodon</span>
+                        <span class="card-sub">@AliceD@gamedev.place</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://www.instagram.com/4liced/" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-instagram-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">Instagram</span>
+                        <span class="card-sub">@4liced</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+            <a href="https://www.tiktok.com/@4liced" class="card" target="_blank" rel="noopener">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-tiktok-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title">TikTok</span>
+                        <span class="card-sub">@4liced</span>
+                    </div>
+                </div>
+                <i class="ri-arrow-right-up-line card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 99 // RESTRICTED -->
+    <section class="sector">
+        <div class="sector-head">99 // <span>Restricted</span></div>
+        <div class="grid">
+            <a href="#" id="secret-link" class="card card-danger">
+                <div class="card-left">
+                    <div class="card-icon"><i class="ri-eye-off-line"></i></div>
+                    <div class="card-meta">
+                        <span class="card-title" id="secret-title">Classified</span>
+                        <span class="card-sub" id="secret-sub">CLEARANCE REQUIRED</span>
+                    </div>
+                </div>
+                <i class="ri-lock-2-line card-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>4LICED &copy; 2026</span>
+        <a href="mailto:4liced@4liced.com">4liced@4liced.com</a>
+    </footer>
+
 </main>
 
-<div class="footer">4liceD © 2026 - Contact: 4liced@4liced.com</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-    const $ = sel => document.querySelector(sel);
     const byId = id => document.getElementById(id);
 
-    /* --- AUDIO ENGINE: Chill & Immersive Edition --- */
-    const AudioFX = (()=> {
-        const ref = { ctx:null, master:null, sfx:null, amb:null, muted:false, active:false };
+    /* --- Toast Helper --- */
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = byId('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    /* --- Staggered Reveal on Load --- */
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add('revealed'), 60 + i * 32);
+    });
+
+    /* --- Pointer-Tracking Card Sheen --- */
+    cards.forEach(card => {
+        card.addEventListener('pointermove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+    });
+
+    /* --- AUDIO ENGINE (Opt-in via HUD Toggle) --- */
+    const AudioFX = (() => {
+        const ref = { ctx: null, master: null, sfx: null, amb: null, muted: true, active: false };
         let chirpTimer = null;
         let ambNodes = null;
 
-        const ensure = ()=>{
-            if(ref.ctx) return ref.ctx;
-            const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
-            const ctx=new AC();
-            const master=ctx.createGain(), sfx=ctx.createGain(), amb=ctx.createGain();
+        const ensure = () => {
+            if (ref.ctx) return ref.ctx;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            const ctx = new AC();
+            const master = ctx.createGain(), sfx = ctx.createGain(), amb = ctx.createGain();
+            master.gain.value = 0.85;
+            sfx.gain.value = 0.75;
+            amb.gain.value = 0.45;
 
-            // Adjusted Volumes for Comfort
-            master.gain.value = 0.9;
-            sfx.gain.value = 0.8;
-            amb.gain.value = 0.5;
-
-            // Limiter 
             const limiter = ctx.createDynamicsCompressor();
             limiter.threshold.value = -6;
             limiter.ratio.value = 12;
             master.connect(limiter).connect(ctx.destination);
-            sfx.connect(master); amb.connect(master);
+            sfx.connect(master);
+            amb.connect(master);
 
-            Object.assign(ref,{ctx,master,sfx,amb}); return ctx;
+            Object.assign(ref, { ctx, master, sfx, amb });
+            return ctx;
         };
-        const now = ()=> ensure()?.currentTime||0;
 
-        // Helpers
-        const bandpass=(f,Q=5)=>{ const c=ensure(), b=c.createBiquadFilter(); b.type='bandpass'; b.frequency.value=f; b.Q.value=Q; return b; };
-        const env=(n,a,r,l,d=ref.sfx)=>{ const c=ensure(), g=c.createGain(); g.gain.setValueAtTime(0,now()); g.gain.linearRampToValueAtTime(ref.muted?0:l,now()+a); g.gain.exponentialRampToValueAtTime(0.0001,now()+a+r); n.connect(g).connect(d); return g; };
-        const osc=(t,f)=>{ const c=ensure(), o=c.createOscillator(); o.type=t; o.frequency.value=f; return o; };
-        const noise=(s=1)=>{ const c=ensure(), l=s*c.sampleRate, b=c.createBuffer(1,l,c.sampleRate), d=b.getChannelData(0); let last=0; for(let i=0;i<l;i++){ let w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last; } const n=c.createBufferSource(); n.buffer=b; return n; };
+        const now = () => ensure()?.currentTime || 0;
+        const bandpass = (f, Q = 5) => { const c = ensure(), b = c.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = Q; return b; };
+        const env = (n, a, r, l, d = ref.sfx) => {
+            const c = ensure(), g = c.createGain();
+            g.gain.setValueAtTime(0, now());
+            g.gain.linearRampToValueAtTime(ref.muted ? 0 : l, now() + a);
+            g.gain.exponentialRampToValueAtTime(0.0001, now() + a + r);
+            n.connect(g).connect(d);
+            return g;
+        };
+        const osc = (t, f) => { const c = ensure(), o = c.createOscillator(); o.type = t; o.frequency.value = f; return o; };
+        const noise = (s = 1) => {
+            const c = ensure(), l = s * c.sampleRate, b = c.createBuffer(1, l, c.sampleRate), d = b.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < l; i++) {
+                let w = Math.random() * 2 - 1;
+                last = (last + 0.02 * w) / 1.02;
+                d[i] = last;
+            }
+            const n = c.createBufferSource();
+            n.buffer = b;
+            return n;
+        };
 
-        // 1. One-Shot Sounds
         const play = (t) => {
-            if(ref.muted) return;
-            const c=ensure();
+            if (ref.muted) return;
+            const c = ensure();
+            if (!c) return;
             const panner = c.createStereoPanner();
-            panner.pan.value = (Math.random() * 2) - 1;
+            panner.pan.value = (Math.random() * 1.4) - 0.7;
             panner.connect(ref.sfx);
 
             const map = {
-                // Gentle Boot Sound (Sine Wave Chord)
-                'boot': ()=>{
+                'boot': () => {
                     const start = now();
-                    [220, 440, 660].forEach((freq, i) => {
+                    [220, 440, 660].forEach(freq => {
                         const o = c.createOscillator();
                         o.type = 'sine';
                         o.frequency.value = freq;
                         const g = c.createGain();
                         g.gain.setValueAtTime(0, start);
-                        g.gain.linearRampToValueAtTime(0.15, start + 0.6);
-                        g.gain.linearRampToValueAtTime(0, start + 2.5);
+                        g.gain.linearRampToValueAtTime(0.12, start + 0.4);
+                        g.gain.linearRampToValueAtTime(0, start + 1.8);
                         o.connect(g).connect(ref.sfx);
-                        o.start(); o.stop(start + 3);
+                        o.start();
+                        o.stop(start + 2);
                     });
                 },
-                'ping': ()=>{ const o=osc('sine',1400),b=bandpass(1400); o.connect(b); env(b,0.01,0.15,0.15, panner); o.start(); o.stop(now()+0.2); },
-                'ack':  ()=>{ const start=now(); [1000,1500].forEach((f,i)=>{ const o=osc('square',f),b=bandpass(f,8); o.connect(b); env(b,0.01,0.08,0.1, ref.sfx); o.start(start+i*0.06); o.stop(start+i*0.2); }); },
-                'hover':()=>{ const o=osc('sawtooth',120),b=bandpass(200,2); o.connect(b); env(b,0.02,0.08,0.08, ref.sfx); o.start(); o.stop(now()+0.15); },
-                'data': ()=>{
-                    const start=now();
-                    for(let i=0;i<5;i++){
-                        const f=600+Math.random()*1200;
-                        const o=osc('sine',f); const g=env(o,0.005,0.04,0.08, panner);
-                        o.start(start+i*0.05); o.stop(start+i*0.05+0.06);
+                'ping': () => { const o = osc('sine', 1400), b = bandpass(1400); o.connect(b); env(b, 0.01, 0.14, 0.12, panner); o.start(); o.stop(now() + 0.2); },
+                'ack':  () => { const start = now(); [1000, 1500].forEach((f, i) => { const o = osc('square', f), b = bandpass(f, 8); o.connect(b); env(b, 0.01, 0.07, 0.08, ref.sfx); o.start(start + i * 0.055); o.stop(start + i * 0.18); }); },
+                'hover': () => { const o = osc('sine', 190), b = bandpass(220, 2); o.connect(b); env(b, 0.01, 0.06, 0.05, ref.sfx); o.start(); o.stop(now() + 0.1); },
+                'data': () => {
+                    const start = now();
+                    for (let i = 0; i < 5; i++) {
+                        const o = osc('sine', 600 + Math.random() * 1100);
+                        env(o, 0.005, 0.04, 0.07, panner);
+                        o.start(start + i * 0.05);
+                        o.stop(start + i * 0.05 + 0.06);
                     }
                 },
-                'neg': ()=>{ const o=osc('sawtooth',150),b=bandpass(200,5); o.connect(b); env(b,0.05,0.3,0.2, ref.sfx); o.start(); o.stop(now()+0.4); }
+                'neg': () => { const o = osc('sawtooth', 150), b = bandpass(200, 5); o.connect(b); env(b, 0.04, 0.25, 0.18, ref.sfx); o.start(); o.stop(now() + 0.35); }
             };
-            (map[t]||map['ping'])();
+            (map[t] || map['ping'])();
         };
 
-        // 2. Ambience: Server Room Hum
         const startAmb = () => {
-            if(ref.muted || ambNodes) return;
-            const c=ensure();
-            const n=noise(4); n.loop=true;
-            const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=150;
-            const g=c.createGain(); g.gain.value=0.4;
+            if (ref.muted || ambNodes) return;
+            const c = ensure();
+            const n = noise(4); n.loop = true;
+            const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 140;
+            const g = c.createGain(); g.gain.value = 0.35;
             n.connect(lp).connect(g).connect(ref.amb);
             n.start();
-            ambNodes={n,g};
+            ambNodes = { n, g };
         };
-        const stopAmb = () => { if(ambNodes){ try{ ambNodes.n.stop(); }catch(_){} ambNodes=null; } };
 
-        // 3. Random Spatial Chirps
+        const stopAmb = () => {
+            if (ambNodes) { try { ambNodes.n.stop(); } catch (_) {} ambNodes = null; }
+        };
+
         const scheduleChirp = () => {
-            if(chirpTimer) clearTimeout(chirpTimer);
-            if(!ref.active || ref.muted) return;
-            const delay = 2000 + Math.random() * 5000;
+            clearTimeout(chirpTimer);
+            if (!ref.active || ref.muted) return;
             chirpTimer = setTimeout(() => {
-                if(ref.active && !ref.muted && !document.hidden){
-                    const types = ['ping', 'data', 'data', 'ping', 'ping'];
-                    play(types[Math.floor(Math.random()*types.length)]);
+                if (ref.active && !ref.muted && !document.hidden) {
+                    const types = ['ping', 'data', 'ping'];
+                    play(types[Math.floor(Math.random() * types.length)]);
                 }
                 scheduleChirp();
-            }, delay);
+            }, 3000 + Math.random() * 5500);
         };
 
-        const activate = () => { ref.active=true; startAmb(); scheduleChirp(); };
-        const setMuted = (m) => {
-            ref.muted=m;
-            if(m) { stopAmb(); if(chirpTimer) clearTimeout(chirpTimer); }
-            else { if(ref.active) { startAmb(); scheduleChirp(); } }
+        const toggle = () => {
+            ref.muted = !ref.muted;
+            if (!ref.muted) {
+                ensure()?.resume();
+                ref.active = true;
+                play('boot');
+                startAmb();
+                scheduleChirp();
+            } else {
+                stopAmb();
+                clearTimeout(chirpTimer);
+            }
+            return !ref.muted;
         };
 
-        return { ensure, play, activate, setMuted };
+        return { play, toggle };
     })();
 
-    /* --- System Logic --- */
-    async function userStart(){
-        AudioFX.ensure()?.resume();
-        AudioFX.play('boot');
-        AudioFX.activate();
-
-        const intro = byId('intro');
-        intro.style.opacity = '0';
-        setTimeout(()=> intro.remove(), 1000);
-
-        const panel = byId('panel');
-        panel.classList.add('active');
-
-        document.querySelectorAll('.link').forEach((link, i) => {
-            setTimeout(() => {
-                link.classList.add('fade-in');
-            }, 500 + (i * 60));
-        });
-    }
-
-    document.querySelectorAll('.link, .tool-btn').forEach(el => {
-        el.addEventListener('mouseenter', () => AudioFX.play('hover'));
-        el.addEventListener('click', () => AudioFX.play('ack'));
+    const soundBtn = byId('soundToggle');
+    const soundLabel = byId('soundLabel');
+    soundBtn.addEventListener('click', () => {
+        const isOn = AudioFX.toggle();
+        soundBtn.classList.toggle('audio-on', isOn);
+        soundBtn.setAttribute('aria-pressed', String(isOn));
+        soundLabel.textContent = isOn ? 'AUDIO ON' : 'AUDIO OFF';
     });
 
-    // MASTER AUDIO TOGGLE
-    let isMuted = false;
-    const soundBtn = byId('soundToggle');
-    soundBtn.addEventListener('click', () => {
-        isMuted = !isMuted;
-        AudioFX.setMuted(isMuted);
-        const icon = soundBtn.querySelector('i');
+    document.querySelectorAll('.card, button.hud-pill').forEach(el => {
+        el.addEventListener('mouseenter', () => AudioFX.play('hover'));
+        el.addEventListener('click', () => {
+            if (el.id !== 'soundToggle' && el.id !== 'secret-link') AudioFX.play('ack');
+        });
+    });
 
-        if(isMuted){
-            icon.className = 'ri-volume-mute-fill';
-            soundBtn.classList.add('active');
-        } else {
-            icon.className = 'ri-volume-up-fill';
-            soundBtn.classList.remove('active');
-            AudioFX.play('ack');
+    /* --- Share Button --- */
+    byId('shareAll').addEventListener('click', async () => {
+        try {
+            await navigator.share({ title: '4liceD', url: location.href });
+        } catch {
+            try {
+                await navigator.clipboard.writeText(location.href);
+                showToast('LINK COPIED TO CLIPBOARD');
+            } catch {
+                showToast('COPY FAILED');
+            }
         }
     });
 
-    byId('shareAll').addEventListener('click', async () => {
-        try { await navigator.share({title:"4liceD", url:location.href}); }
-        catch { navigator.clipboard.writeText(location.href); alert('Copied to clipboard'); }
-    });
-
-    // VRCDN
+    /* --- VRCDN Stream Copy --- */
     const vrLink = byId('vr-stream-link');
-    if(vrLink){
+    if (vrLink) {
         vrLink.addEventListener('click', async (e) => {
             e.preventDefault();
             const url = vrLink.getAttribute('href').replace('rtspt://', 'rtsp://');
-            const span = vrLink.querySelector('span');
-            const originalText = span.textContent;
-            try { await navigator.clipboard.writeText(url); span.textContent = "URL Copied!"; AudioFX.play('ack'); }
-            catch { span.textContent = "Copy Failed"; AudioFX.play('neg'); }
-            setTimeout(() => { span.textContent = originalText; }, 1500);
+            const sub = vrLink.querySelector('.card-sub');
+            const orig = sub.textContent;
+            try {
+                await navigator.clipboard.writeText(url);
+                sub.textContent = 'Copied to clipboard';
+                showToast('RTSP STREAM URL COPIED');
+                AudioFX.play('ack');
+            } catch {
+                sub.textContent = 'Copy failed';
+                AudioFX.play('neg');
+            }
+            setTimeout(() => { sub.textContent = orig; }, 1800);
         });
     }
 
-    /* --- Visual FX --- */
+    /* --- Character-Scramble Bio Rotator --- */
     const desc = byId('description');
-    const titles = ['Neurofunk Enjoyer','VR World Creator','3D Artist','Linux Nerd','I use arch btw'];
+    const titles = ['Neurofunk Enjoyer', 'VR World Creator', '3D Artist', 'Linux Nerd', 'I use fedora btw'];
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-#';
     let tIdx = 0;
-    setInterval(() => {
-        desc.style.opacity = 0;
-        setTimeout(() => {
-            tIdx = (tIdx+1)%titles.length;
-            desc.textContent = titles[tIdx];
-            desc.style.opacity = 0.9;
-        }, 500);
-    }, 4000);
 
-    // FULL BACKGROUND LIST
-    const bgs = [
-        'background/1.webp', 'background/2.webp', 'background/3.webp',
-        'background/4.webp', 'background/5.webp', 'background/6.webp',
-        'background/7.webp', 'background/8.webp', 'background/9.webp',
-        'background/10.webp', 'background/11.webp', 'background/12.webp',
-        'background/13.webp', 'background/14.webp', 'background/15.webp'
-    ];
-    let bgIdx = 0;
+    function scrambleTo(target) {
+        let frame = 0;
+        const total = 18;
+        const interval = setInterval(() => {
+            frame++;
+            const resolved = Math.floor((frame / total) * target.length);
+            let out = '';
+            for (let i = 0; i < target.length; i++) {
+                if (i < resolved || target[i] === ' ') {
+                    out += target[i];
+                } else {
+                    out += chars[Math.floor(Math.random() * chars.length)];
+                }
+            }
+            desc.textContent = out;
+            if (frame >= total) {
+                clearInterval(interval);
+                desc.textContent = target;
+            }
+        }, 28);
+    }
+
     setInterval(() => {
-        bgIdx = (bgIdx+1)%bgs.length;
+        tIdx = (tIdx + 1) % titles.length;
+        scrambleTo(titles[tIdx]);
+    }, 4200);
+
+    /* --- Background Slideshow + Manual Cycle --- */
+    const bgs = Array.from({ length: 15 }, (_, i) => `background/${i + 1}.webp`);
+    let bgIdx = 0;
+    const bgIndexLabel = byId('bgIndex');
+
+    function nextBg() {
+        bgIdx = (bgIdx + 1) % bgs.length;
         const active = byId('bgA').classList.contains('top') ? byId('bgB') : byId('bgA');
         const inactive = active.id === 'bgA' ? byId('bgB') : byId('bgA');
         active.style.backgroundImage = `url('${bgs[bgIdx]}')`;
         active.classList.add('top'); active.classList.remove('bottom');
         inactive.classList.add('bottom'); inactive.classList.remove('top');
-    }, 6000);
-
-    const cvs = byId('fx'), ctx = cvs.getContext('2d');
-    let w, h;
-    const resize = () => { w=cvs.width=innerWidth; h=cvs.height=innerHeight; };
-    window.addEventListener('resize', resize); resize();
-
-    let time = 0;
-    function loop(){
-        time += 0.005;
-        ctx.clearRect(0,0,w,h);
-        ctx.strokeStyle = 'rgba(0,255,255,0.12)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for(let i=0; i<w; i+=80){ ctx.moveTo(i + Math.sin(time)*30, 0); ctx.lineTo(i - Math.sin(time)*30, h); }
-        const offset = (time * 60) % 60;
-        for(let j=0; j<h; j+=60){ let y = j + offset; ctx.moveTo(0, y); ctx.lineTo(w, y); }
-        ctx.stroke();
-        requestAnimationFrame(loop);
+        bgIndexLabel.textContent = `BG ${String(bgIdx + 1).padStart(2, '0')}/${bgs.length}`;
     }
-    loop();
 
-    /* --- Secret Button --- */
+    let bgTimer = setInterval(nextBg, 7000);
+    byId('bgCycle').addEventListener('click', () => {
+        clearInterval(bgTimer);
+        nextBg();
+        bgTimer = setInterval(nextBg, 7000);
+    });
+
+    /* --- Classified Easter Egg --- */
     const secretBtn = byId('secret-link');
+    const secretTitle = byId('secret-title');
+    const secretSub = byId('secret-sub');
     let secretClicks = 0;
-    const msgs = ["ACCESS DENIED", "INVALID CREDENTIALS", "CLEARANCE: 0", "STOP", "OVERRIDE..."];
+    const msgs = ['ACCESS DENIED', 'INVALID CREDENTIALS', 'CLEARANCE: 0', 'STOP', 'OVERRIDE...'];
+
     secretBtn.addEventListener('click', (e) => {
         e.preventDefault();
         secretClicks++;
-        const span = secretBtn.querySelector('span');
-        const original = "Classified";
-        if(secretClicks < 5) {
-            span.textContent = msgs[Math.floor(Math.random()*msgs.length)];
-            span.style.color = '#ff3333';
+        if (secretClicks < 5) {
+            secretTitle.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+            secretSub.textContent = `ATTEMPT ${secretClicks}/5 LOGGED`;
             AudioFX.play('neg');
-            setTimeout(() => { span.textContent = original; span.style.color = ''; }, 800);
+            setTimeout(() => {
+                secretTitle.textContent = 'Classified';
+                secretSub.textContent = 'CLEARANCE REQUIRED';
+            }, 900);
         } else {
             AudioFX.play('data');
             document.body.classList.add('glitch-active');
-            span.textContent = "EXECUTING...";
+            secretTitle.textContent = 'EXECUTING...';
+            secretSub.textContent = 'BYPASSING SECURITY';
             setTimeout(() => {
                 window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
                 document.body.classList.remove('glitch-active');
                 secretClicks = 0;
-                span.textContent = original;
-            }, 1200);
+                secretTitle.textContent = 'Classified';
+                secretSub.textContent = 'CLEARANCE REQUIRED';
+            }, 1100);
         }
     });
 </script>
